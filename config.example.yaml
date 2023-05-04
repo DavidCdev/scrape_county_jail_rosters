@@ -1,0 +1,38 @@
+# Example configuration file for County Jail Roster Pipeline
+# Copy this file to config.yaml and customize for your county
+
+scraper:
+  base_url: "https://example-county.gov"
+  roster_url: "https://example-county.gov/jail/roster"
+  # Add any additional scraper-specific settings here
+
+normalizer:
+  # Field mappings from source field names to standard field names
+  field_mappings:
+    # Example mappings (customize based on your data source):
+    # "Inmate Name": "name"
+    # "DOB": "date_of_birth"
+    # "Booked": "booking_date"
+
+scorer:
+  # Weights for confidence scoring (should sum to ~1.0)
+  weights:
+    address_confidence: 0.25
+    name_completeness: 0.20
+    date_completeness: 0.15
+    demographic_completeness: 0.15
+    contact_completeness: 0.10
+    charge_completeness: 0.15
+
+database:
+  # SQLite database (default)
+  url: "sqlite:///jail_data.db"
+  # Or use PostgreSQL:
+  # url: "postgresql://user:password@localhost/jail_data"
+  table_name: "jail_rosters"
+
+pipeline:
+  # Minimum confidence threshold for residential addresses
+  min_address_confidence: 0.5
+  # If true, only export records with residential addresses
+  filter_residential_only: false
