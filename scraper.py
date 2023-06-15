@@ -135,3 +135,4 @@ class CountyJailScraper:
             raise ValueError("roster_url not specified in config")
             
         return self.scraper.scrape_roster(roster_url)
+
