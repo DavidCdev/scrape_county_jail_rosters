@@ -145,3 +145,4 @@ class ConfidenceScorer:
         scored = self.score_batch(records)
         return sorted(scored, key=lambda x: x.get('overall_confidence', 0.0), reverse=reverse)
 
+
