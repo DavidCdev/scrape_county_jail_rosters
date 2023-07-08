@@ -160,3 +160,4 @@ class DataExporter:
         if self.engine:
             self.export_to_database(records, db_append)
 
+
