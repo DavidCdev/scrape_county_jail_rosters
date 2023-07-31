@@ -136,3 +136,4 @@ class CountyJailScraper:
             
         return self.scraper.scrape_roster(roster_url)
 
+
